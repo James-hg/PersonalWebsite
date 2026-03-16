@@ -52,14 +52,14 @@ export default function MountFinanceProject() {
                             <Github className="w-5 h-5" />
                             View Code
                         </motion.a>
-                        {/* <motion.a
+                        <motion.a
                             whileHover={{ scale: 1.05 }}
-                            href="https://quizzz.jameshoang.com/"
+                            href="https://mountfinance.jameshoang.com/"
                             className="flex items-center gap-2 px-6 py-3 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary/5"
                         >
                             <ExternalLink className="w-5 h-5" />
                             Live Demo
-                        </motion.a> */}
+                        </motion.a>
                     </div>
 
                     {/* Project details */}
