@@ -11,7 +11,7 @@ export default function Computer() {
                 setFace((face + 1) % faces.length);
                 window.dispatchEvent(new CustomEvent("portfolio", { detail: "desktop" }));
             }}
-            aria-label={`Open retro desktop, currently showing ${faces[face]}`}>
+            aria-label={`boot me! Open retro desktop, currently showing ${faces[face]}`}>
             <svg viewBox="0 0 560 486" fill="var(--paper)" stroke="currentColor" strokeWidth="3.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
                 <defs>
                     <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">

@@ -71,7 +71,7 @@ const assert = require("node:assert/strict");
                 })),
             );
             console.log(width, violations);
-            assert(!violations.some((v) => v.impact === "critical"));
+            assert(!violations.some((v) => v.impact === "critical" || v.id === "label-content-name-mismatch"));
             const bytes = await page.evaluate(() =>
                 performance.getEntriesByType("resource").reduce((total, r) => total + r.transferSize, 0),
             );

@@ -14,7 +14,7 @@ export default function RootFrame({ children }: { children: ReactNode }) {
         <div className="portfolio" id="top">
             <a href="#content" className="skip">Skip to content</a>
             <header className="mast wrap">
-                <Link href="/" aria-label="James Hoang home" className="mark">JH<span>✳</span></Link>
+                <Link href="/" aria-label="JH — James Hoang home" className="mark">JH<span aria-hidden="true">✳</span></Link>
                 <nav aria-label="Main">
                     <Link href="/#work">Work</Link>
                     <Link href="/#about">About</Link>
