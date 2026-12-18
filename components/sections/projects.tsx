@@ -1,265 +1,145 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Eye, MoveUpRight } from "lucide-react";
 
-type Project = {
-    id: string;
-    title: string;
-    description: string;
-    tech: string[];
-    link: string;
+import { projects } from "@/lib/work";
+import FirstPlace from "@/components/first-place";
+import InProgress from "@/components/sections/in-progress";
+
+const interests = {
+    All: "I build tools I wish I had, games I want to play and projects that start with a question from class.",
+    Apps: "I love turning everyday chores, like making practice quizzes, into apps that give me time back.",
+    Systems:
+        "I like digging into what happens behind the scenes, from a slow sort to a batch of audiobook chapters.",
+    Games: "I’ve always loved making games. My favourite part is seeing someone solve a puzzle in a way I never expected.",
+    Hackathons:
+        "I love the rush of building something with a team and getting it working just in time for the demo.",
+    School: "These are a few projects I made at SFU, from testing game mechanics to measuring how code runs.",
 };
 
-export default function Projects() {
-    const featuredProjects: Project[] = [
-        {
-            id: "quizzz",
-            title: "Quizzz - AI Assisted Quiz Generation",
-            description:
-                "A full-stack app for students to revise via multiple choice questions",
-            tech: ["Python FastAPI", "React", "PostgreSQL", "Docker"],
-            link: "/quizzz",
-        },
-        {
-            id: "pathfinder",
-            title: "Stormhacks 2025 - Pathfinder",
-            description: "A full-stack app trip planner",
-            tech: ["Python FastAPI", "React", "SQLite", "Docker"],
-            link: "/pathfinder",
-        },
-        {
-            id: "xp",
-            title: "Xhacks 2026 - Escape from Windows",
-            description: "A click and point game on browser",
-            tech: ["Java Spring Boot", "React", "PostgreSQL", "Docker"],
-            link: "/xp",
-        },
-    ];
-    const personalProjects: Project[] = [
-        {
-            id: "quizzz",
-            title: "Quizzz - AI Assisted Quiz Generation",
-            description:
-                "A full-stack app for students to revise via multiple choice questions",
-            tech: ["Python FastAPI", "React", "PostgreSQL", "Docker"],
-            link: "/quizzz",
-        },
-        {
-            id: "novel-to-audio",
-            title: "Novel to Audiobook Automation",
-            description: "Convert a text novel to an audiobook",
-            tech: ["React", "Tailwind"],
-            link: "/novel-to-audio",
-        },
-    ];
-    const hackathons: Project[] = [
-        {
-            id: "pathfinder",
-            title: "Stormhacks 2025 - Pathfinder",
-            description: "A full-stack app trip planner",
-            tech: ["Python FastAPI", "React", "SQLite", "Docker"],
-            link: "/pathfinder",
-        },
-        {
-            id: "xp",
-            title: "Xhacks 2026 - Escape from Windows",
-            description: "A click and point game on browser",
-            tech: ["Java Spring Boot", "React", "PostgreSQL", "Docker"],
-            link: "/xp",
-        },
-        {
-            id: "mountfinance",
-            title: "Mountain Finance 2026 - Mountain Finance",
-            description: "A full-stack app personal finance tracker",
-            tech: ["Python FastAPI", "React", "JavaScript", "PostgreSQL"],
-            link: "/mountfinance",
-        },
-    ];
-    const courseProjects: Project[] = [
-        {
-            id: "iat210-boardgame",
-            title: "Guard Duty",
-            description: "A board game prototype course project",
-            tech: ["React", "Tailwind"],
-            link: "/iat210",
-        },
-        {
-            id: "red-corridor",
-            title: "Red Corridor",
-            description: "A grid-based maze game project",
-            tech: ["Java", "JavaFX"],
-            link: "/red-corridor",
-        },
-        {
-            id: "cmpt295",
-            title: "Insertion Sort Performance Analyzer",
-            description: "A course mini project to analyze Insertion Sort",
-            tech: ["C++", "Assembly"],
-            link: "/cmpt295",
-        },
-    ];
-    const categorizedSections = [
-        { title: "Personal Projects", projects: personalProjects },
-        { title: "Hackathons", projects: hackathons },
-        { title: "Course Projects", projects: courseProjects },
-    ];
+type Category = keyof typeof interests;
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.2,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.8 },
-        },
-    };
-
-    const renderProjectCard = (project: Project, featured = false) => (
-        <motion.div
-            key={project.id}
-            variants={itemVariants}
-            whileHover={featured ? { x: 10 } : { y: -4 }}
-            className={`group ${featured ? "" : "h-full"}`}
-        >
-            <Link
-                href={project.link}
-                className={featured ? "" : "block h-full"}
-            >
-                <div
-                    className={`bg-card border border-border rounded-xl hover:border-primary/50 transition-all cursor-pointer ${
-                        featured ? "p-8" : "p-5 md:p-6 h-full flex flex-col"
-                    }`}
-                >
-                    <div className="flex items-start justify-between gap-4 mb-3">
-                        <div>
-                            <h3
-                                className={`font-bold text-foreground mb-2 ${
-                                    featured
-                                        ? "text-2xl"
-                                        : "text-lg md:text-xl leading-tight"
-                                }`}
-                            >
-                                {project.title}
-                            </h3>
-                            <p
-                                className={`text-muted-foreground ${
-                                    featured
-                                        ? "max-w-2xl text-base"
-                                        : "text-sm md:text-base"
-                                }`}
-                            >
-                                {project.description}
-                            </p>
-                        </div>
-                        <motion.div
-                            initial={{ x: 0 }}
-                            whileHover={{ x: 5 }}
-                            className="mt-1 shrink-0"
-                        >
-                            <ArrowRight
-                                className={`text-primary ${
-                                    featured ? "w-6 h-6" : "w-5 h-5"
-                                }`}
+function Cover({ project }: { project: (typeof projects)[number] }) {
+    const Icon = project.icon;
+    return (
+        <div className={`cover ${project.id}`} aria-hidden="true">
+            {project.id === "quizzz" && (
+                <strong>
+                    Quizzz<span>✳</span>
+                </strong>
+            )}
+            {project.id === "pathfinder" && (
+                <>
+                    <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+                        {Array.from({ length: 32 }, (_, i) => (
+                            <path
+                                key={i}
+                                fill="none"
+                                stroke="currentColor"
+                                strokeOpacity=".34"
+                                d="M-40 250Q-30 90 90 70T240 5T440-80"
+                                transform={`translate(${i * 6 - 70} ${i * 10 - 70})`}
                             />
-                        </motion.div>
+                        ))}
+                    </svg>
+                    <strong>
+                        <MoveUpRight />
+                        Pathfinder
+                    </strong>
+                </>
+            )}
+            {project.id === "xp" && (
+                <div className="window">
+                    <div>
+                        Escape.exe <span>×</span>
                     </div>
+                    <b>
+                        Escape from
+                        <br />
+                        Windows
+                    </b>
+                    <svg viewBox="0 0 32 40">
+                        <path
+                            d="M2 2v32l8-8 6 13 7-4-6-12h12Z"
+                            fill="white"
+                            stroke="black"
+                            strokeWidth="2"
+                        />
+                    </svg>
+                </div>
+            )}
+            {Icon && (
+                <div className="emblem">
+                    <Icon strokeWidth={1.6} />
+                    <b>{project.name}</b>
+                </div>
+            )}
+        </div>
+    );
+}
 
-                    <div
-                        className={`flex flex-wrap gap-2 ${
-                            featured ? "mt-6" : "mt-4"
-                        }`}
-                    >
-                        {project.tech.map((tech) => (
-                            <span
-                                key={tech}
-                                className={`bg-primary/10 text-primary rounded-full font-medium ${
-                                    featured
-                                        ? "px-3 py-1 text-sm"
-                                        : "px-2.5 py-1 text-xs md:text-sm"
-                                }`}
+export default function Projects() {
+    const [filter, setFilter] = useState<Category>("All");
+    const visible = projects.filter((p) => filter === "All" || p.groups.includes(filter));
+    return (
+        <>
+            <section className="work wrap" id="work">
+                <div className="workHead">
+                    <h2>
+                        Selected work
+                        <sup className="mono" aria-live="polite">
+                            ({String(visible.length).padStart(2, "0")})
+                        </sup>
+                    </h2>
+                    <div className="filters" role="group" aria-label="Filter projects">
+                        {(Object.keys(interests) as Category[]).map((name) => (
+                            <button
+                                key={name}
+                                aria-pressed={filter === name}
+                                onClick={() => setFilter(name)}
                             >
-                                {tech}
-                            </span>
+                                {name}
+                            </button>
                         ))}
                     </div>
-
-                    <motion.div
-                        initial={{ width: 0 }}
-                        whileHover={{ width: "100%" }}
-                        className={`h-0.5 bg-gradient-to-r from-primary to-accent ${
-                            featured ? "mt-6" : "mt-4"
-                        }`}
-                    />
                 </div>
-            </Link>
-        </motion.div>
-    );
-
-    return (
-        <section className="min-h-screen flex items-center py-20 px-6">
-            <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="max-w-5xl mx-auto w-full"
-            >
-                <motion.h2
-                    variants={itemVariants}
-                    className="text-4xl md:text-5xl font-bold text-foreground mb-12"
-                >
-                    Featured Projects
-                </motion.h2>
-
-                <div className="space-y-8">
-                    {featuredProjects.map((project) =>
-                        renderProjectCard(project, true),
-                    )}
+                <div className="workNote">
+                    <p aria-live="polite">{interests[filter]}</p>
+                    <a className="jump mono" href="#in-progress">
+                        See what I’m building ↓
+                    </a>
                 </div>
-
-                <div className="mt-16 md:mt-20 space-y-14 md:space-y-16">
-                    {categorizedSections.map((section) => (
-                        <div key={section.title}>
-                            <motion.h3
-                                variants={itemVariants}
-                                className="text-2xl md:text-3xl font-bold text-foreground mb-6"
+                <div className="gallery">
+                    {visible.map((project) => (
+                        <article key={project.id} className="tile">
+                            <Link href={`/${project.id}`} className="project">
+                                <Cover project={project} />
+                                {project.id === "xp" && <FirstPlace />}
+                                <h3>
+                                    {project.name}
+                                    <ArrowUpRight />
+                                </h3>
+                                <p>{project.summary}</p>
+                                <small className="mono">{project.stack}</small>
+                            </Link>
+                            <button
+                                className="peek"
+                                aria-label={`Preview ${project.name}`}
+                                onClick={() =>
+                                    window.dispatchEvent(
+                                        new CustomEvent("portfolio", { detail: project.id }),
+                                    )
+                                }
                             >
-                                {section.title}
-                            </motion.h3>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-                                {section.projects.map((project) =>
-                                    renderProjectCard(project),
-                                )}
-                            </div>
-                        </div>
+                                <Eye size={17} /> Preview
+                            </button>
+                        </article>
                     ))}
                 </div>
-
-                {/* Call to action */}
-                <motion.div
-                    variants={itemVariants}
-                    className="mt-12 p-8 bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 rounded-xl text-center"
-                >
-                    <h3 className="text-xl font-bold text-foreground mb-2">
-                        More projects coming soon!
-                    </h3>
-                    <p className="text-muted-foreground">
-                        Check back regularly for updates on new work and
-                        open-source contributions.
-                    </p>
-                </motion.div>
-            </motion.div>
-        </section>
+            </section>
+            <InProgress />
+        </>
     );
 }
