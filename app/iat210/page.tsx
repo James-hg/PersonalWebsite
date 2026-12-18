@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowLeft, Github, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 
 export default function IAT210Project() {
     return (
@@ -14,16 +14,10 @@ export default function IAT210Project() {
                 className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border"
             >
                 <div className="max-w-5xl mx-auto px-6 py-4">
-                    <Link href="/projects">
-                        <motion.button
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="flex items-center gap-2 text-primary hover:text-accent transition-colors"
-                        >
+                    <Link href="/projects" className="flex items-center gap-2 text-primary hover:text-accent transition-colors">
                             <ArrowLeft className="w-5 h-5" />
                             Back
-                        </motion.button>
-                    </Link>
+                        </Link>
                 </div>
             </motion.div>
 
@@ -43,14 +37,7 @@ export default function IAT210Project() {
                     </p>
 
                     <div className="flex gap-4 mb-12">
-                        <motion.a
-                            whileHover={{ scale: 1.05 }}
-                            href="https://github.com"
-                            className="flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold"
-                        >
-                            <Github className="w-5 h-5" />
-                            View Code
-                        </motion.a>
+
                         <motion.a
                             whileHover={{ scale: 1.05 }}
                             href="/iat210/boardgame"
@@ -61,7 +48,7 @@ export default function IAT210Project() {
                         </motion.a>
                     </div>
 
-                    {/* Project details */}
+                    <img src="/iat210/images/full-setup-2.png" alt="Guard Duty prototype with board and role cards" loading="lazy" className="mx-auto mb-10 max-h-96 rounded-lg"/>
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}

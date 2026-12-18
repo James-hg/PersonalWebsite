@@ -14,16 +14,10 @@ export default function MountFinanceProject() {
                 className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border"
             >
                 <div className="max-w-5xl mx-auto px-6 py-4">
-                    <Link href="/projects">
-                        <motion.button
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="flex items-center gap-2 text-primary hover:text-accent transition-colors"
-                        >
+                    <Link href="/projects" className="flex items-center gap-2 text-primary hover:text-accent transition-colors">
                             <ArrowLeft className="w-5 h-5" />
                             Back
-                        </motion.button>
-                    </Link>
+                        </Link>
                 </div>
             </motion.div>
 
@@ -62,7 +56,7 @@ export default function MountFinanceProject() {
                         </motion.a>
                     </div>
 
-                    {/* Project details */}
+                    <img src="/mountain-login.png" alt="Mountain Finance sign-in screen" loading="lazy" className="mx-auto mb-10 max-h-96 rounded-lg"/>
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -130,7 +124,7 @@ export default function MountFinanceProject() {
                                     },
                                     {
                                         category: "Backend",
-                                        tech: "Python, FastAPI, Pydantic, Pydantic",
+                                        tech: "Python, FastAPI, Pydantic",
                                     },
                                     {
                                         category: "Database",

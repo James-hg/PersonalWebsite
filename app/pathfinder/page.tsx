@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowLeft, Github, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export default function PathfinderProject() {
     return (
@@ -14,16 +14,10 @@ export default function PathfinderProject() {
                 className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border"
             >
                 <div className="max-w-5xl mx-auto px-6 py-4">
-                    <Link href="/projects">
-                        <motion.button
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="flex items-center gap-2 text-primary hover:text-accent transition-colors"
-                        >
+                    <Link href="/projects" className="flex items-center gap-2 text-primary hover:text-accent transition-colors">
                             <ArrowLeft className="w-5 h-5" />
                             Back
-                        </motion.button>
-                    </Link>
+                        </Link>
                 </div>
             </motion.div>
 
@@ -42,16 +36,7 @@ export default function PathfinderProject() {
                         location-aware itineraries.
                     </p>
 
-                    <div className="flex gap-4 mb-12">
-                        <motion.a
-                            whileHover={{ scale: 1.05 }}
-                            href="#"
-                            className="flex items-center gap-2 px-6 py-3 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary/5"
-                        >
-                            <ExternalLink className="w-5 h-5" />
-                            Stay tuned:)
-                        </motion.a>
-                    </div>
+
 
                     {/* Project details */}
                     <motion.div
