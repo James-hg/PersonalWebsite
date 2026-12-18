@@ -1,107 +1,116 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { CloudLab } from "@/components/lab";
+import Activity from "@/components/activity";
 
 export default function About() {
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.2,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, x: -20 },
-        visible: {
-            opacity: 1,
-            x: 0,
-            transition: { duration: 0.8 },
-        },
-    };
-
     return (
-        <section className="min-h-screen flex items-center py-20 px-6">
-            <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="max-w-4xl mx-auto w-full"
-            >
-                <motion.h2
-                    variants={itemVariants}
-                    className="text-4xl md:text-5xl font-bold text-foreground mb-8"
-                >
-                    About Me
-                </motion.h2>
-
-                <motion.div
-                    variants={itemVariants}
-                    className="prose prose-lg max-w-none"
-                >
-                    <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                        I'm a full stack developer with a stronger focus on
-                        backend work, especially building projects that feel
-                        realistic and actually useful, like automation tools and
-                        systems that solve real problems. I started coding back
-                        in grade 8 and built my first proper project in grade
-                        11(finally phew), and I've been hooked ever since. I
-                        love coding because there's nothing more motivating than
-                        finishing something and seeing the results immediately.
-                    </p>
-
-                    <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                        I'm especially interested in AI, which is also the
-                        direction of my studies, and I enjoy exploring how it
-                        can be applied in practical, meaningful ways. Outside of
-                        my own projects, I'm a volunteer peer tutor for first
-                        year CMPT courses, which I genuinely enjoy because it
-                        lets me help others understand concepts that once
-                        challenged me too, and it's also a way for me to revise
-                        fundamental concepts.
-                    </p>
-
-                    <p className="text-lg text-muted-foreground leading-relaxed">
-                        I'm currently working toward securing an internship
-                        where I can apply what I've learned, contribute to real
-                        projects, and continue growing as a developer *and yes,
-                        make money*. When I'm not coding, you'll probably find
-                        me playing sports like badminton, tennis, ping pong,
-                        football, billiards, or getting into esports. I'm
-                        comfortable working with Python, Java, C and C++,
-                        JavaScript, and I have experience building backend
-                        systems using FastAPI, React, Rest APIPs, PostgreSQL,
-                        and Spring Boot.
-                    </p>
-                </motion.div>
-
-                <motion.div
-                    variants={itemVariants}
-                    className="grid grid-cols-2 md:grid-cols-3 gap-6 mt-12"
-                >
-                    {[
-                        { label: "Experience", value: "5+ years" },
-                        { label: "Projects", value: "15+" },
-                        { label: "Languages", value: "5+" },
-                    ].map((stat) => (
-                        <motion.div
-                            key={stat.label}
-                            whileHover={{ y: -5 }}
-                            className="p-4 bg-card border border-border rounded-lg"
+        <>
+            <section className="wrap journal" id="experience">
+                <h2>Experience</h2>
+                <ol className="timeline">
+                    <li>
+                        <small className="mono">Dec 2026 – Present · SFU Blueprint</small>
+                        <h3>
+                            <Link href="/stoneycreek">
+                                Tech Lead · Stoney Creek <ArrowUpRight />
+                            </Link>
+                        </h3>
+                        <p>
+                            I lead technical work on the platform our team builds to help Stoney Creek
+                            review and track incident reports.
+                        </p>
+                    </li>
+                    <li>
+                        <small className="mono">Oct 2026 – Dec 2026 · SFU Blueprint</small>
+                        <h3>Senior Developer · Stoney Creek</h3>
+                        <p>
+                            I built the report history feature and worked on the public data API,
+                            exports and webhooks.
+                        </p>
+                    </li>
+                    <li>
+                        <small className="mono">May 2026 – Oct 2026 · SFU Blueprint</small>
+                        <h3>Junior Developer · Stoney Creek</h3>
+                        <p>
+                            Stoney Creek was my first team project. I helped connect the app to Supabase
+                            and built a panel where reviewers can see incident photos and locations together.
+                        </p>
+                    </li>
+                    <li>
+                        <small className="mono">Sep 2025 – Present · SFU</small>
+                        <h3>Computer Science Tutor</h3>
+                        <p>
+                            I’ve helped 200+ first-year students tackle Python and C++ assignments, from
+                            tracing recursive calls to tracking down memory bugs.
+                        </p>
+                    </li>
+                </ol>
+            </section>
+            <CloudLab />
+            <section className="wrap journal" id="about">
+                <h2>About me</h2>
+                <p>
+                    I started coding in grade eight and built my first full project in grade eleven. Now I
+                    study Computing Science at Simon Fraser University. Between tutoring and leading Stoney
+                    Creek, I’ve come to enjoy explaining how a system works as much as building it.
+                </p>
+                <Link href="/skills">
+                    Explore my skills <ArrowUpRight size={18} />
+                </Link>
+            </section>
+            <section className="wrap journal" id="beyond">
+                <h2>Beyond the keyboard</h2>
+                <div className="interests">
+                    <div>
+                        <h3>Sports</h3>
+                        <p>My top five are badminton, tennis, soccer, billiards and table tennis.</p>
+                        <details>
+                            <summary>What I play with</summary>
+                            <ul className="rackets">
+                                <li>
+                                    <b>Badminton</b> Yonex Astrox 77 · Blue
+                                </li>
+                                <li>
+                                    <b>Tennis</b> Pro Staff Team · Black
+                                </li>
+                                <li>
+                                    <b>Table tennis</b> Timo 2000
+                                </li>
+                            </ul>
+                        </details>
+                    </div>
+                    <div>
+                        <h3>Games</h3>
+                        <p>
+                            When I’m playing instead of building, my favourites are PUBG, CS:GO and
+                            Valorant.
+                        </p>
+                    </div>
+                    <div>
+                        <h3>Cooking</h3>
+                        <p>I love cooking, too. The kitchen is one of my favourite places to take a break from the screen.</p>
+                    </div>
+                    <div>
+                        <h3>My Neovim setup</h3>
+                        <p>
+                            On my Mac I use Neovim with a Space leader, Telescope, NvimTree and custom
+                            scrolling that keeps the cursor centred.
+                        </p>
+                        <button
+                            onClick={() =>
+                                window.dispatchEvent(new CustomEvent("portfolio", { detail: "guide" }))
+                            }
                         >
-                            <p className="text-sm text-muted-foreground mb-2">
-                                {stat.label}
-                            </p>
-                            <p className="text-2xl font-bold text-foreground">
-                                {stat.value}
-                            </p>
-                        </motion.div>
-                    ))}
-                </motion.div>
-            </motion.div>
-        </section>
+                            Try keyboard mode →
+                        </button>
+                        <a href="https://github.com/James-hg/nvim-setup">View my config ↗</a>
+                    </div>
+                </div>
+            </section>
+            <Activity />
+        </>
     );
 }

@@ -18,7 +18,7 @@ export default function Skills() {
     },
     {
       title: 'Databases & Data',
-      skills: ['PostgreSQL', 'SQLite', 'SQL', 'Database Design', 'Performance Analysis'],
+      skills: ['PostgreSQL', 'SQLite', 'SQL', 'Drizzle ORM', 'Supabase', 'Database Design', 'Performance Analysis'],
     },
     {
       title: 'AI & Cloud APIs',
@@ -62,6 +62,9 @@ export default function Skills() {
           Skills & Technologies
         </motion.h2>
 
+        <p className="mb-10 max-w-2xl text-xl">
+          I’m currently learning AWS. I’m interested in how cloud services handle deployment, networking and monitoring for backend applications.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {skillCategories.map((category) => (
             <motion.div
@@ -77,7 +80,7 @@ export default function Skills() {
                     key={skill}
                     initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
-                    whileHover={{ scale: 1.1, boxShadow: '0 5px 15px rgba(127, 107, 237, 0.2)' }}
+                    whileHover={{ scale: 1.1, boxShadow: '0 5px 15px rgba(56, 43, 30, 0.2)' }}
                     transition={{ type: 'spring', stiffness: 300 }}
                     className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium"
                   >
@@ -89,35 +92,6 @@ export default function Skills() {
           ))}
         </div>
 
-        {/* Proficiency breakdown */}
-        <motion.div variants={itemVariants} className="mt-12 p-8 bg-card border border-border rounded-xl">
-          <h3 className="text-xl font-bold text-foreground mb-6">Proficiency Levels</h3>
-          <div className="space-y-4">
-            {[
-              { name: 'Backend', level: 90 },
-              { name: 'Frontend', level: 85 },
-              { name: 'DevOps & Tools', level: 80 },
-              { name: 'Databases & Data', level: 84 },
-              { name: 'AI & Cloud APIs', level: 78 },
-              { name: 'Systems & Testing', level: 76 },
-            ].map((skill) => (
-              <div key={skill.name}>
-                <div className="flex justify-between mb-2">
-                  <span className="text-foreground font-medium">{skill.name}</span>
-                  <span className="text-muted-foreground">{skill.level}%</span>
-                </div>
-                <motion.div className="w-full bg-secondary rounded-full h-2 overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    transition={{ duration: 1.5, delay: 0.2 }}
-                    className="h-full bg-gradient-to-r from-primary to-accent rounded-full"
-                  />
-                </motion.div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
       </motion.div>
     </section>
   )

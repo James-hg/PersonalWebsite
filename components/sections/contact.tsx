@@ -38,8 +38,8 @@ export default function Contact() {
         {
             icon: FileText,
             label: "Resume",
-            value: "PDF download",
-            href: "/JH_resume_main.pdf",
+            value: "View resume",
+            href: "/resume",
         },
     ];
 
@@ -126,13 +126,13 @@ export default function Contact() {
                             <motion.a
                                 key={method.label}
                                 href={method.href}
-                                target="_blank"
+                                target={method.href.startsWith("https:") ? "_blank" : undefined}
                                 rel="noopener noreferrer"
                                 variants={itemVariants}
                                 whileHover={{
                                     y: -5,
                                     boxShadow:
-                                        "0 10px 30px rgba(127, 107, 237, 0.1)",
+                                        "0 10px 30px rgba(56, 43, 30, 0.1)",
                                 }}
                                 className="p-6 bg-card border border-border rounded-xl hover:border-primary/50 transition-all group cursor-pointer"
                             >
@@ -167,7 +167,7 @@ export default function Contact() {
                                 whileFocus={{ scale: 1.02 }}
                                 type="text"
                                 name="name"
-                                placeholder="Your name"
+                                aria-label="Your name" placeholder="Your name"
                                 value={formData.name}
                                 onChange={(event) =>
                                     setFormData((current) => ({
@@ -182,7 +182,7 @@ export default function Contact() {
                                 whileFocus={{ scale: 1.02 }}
                                 type="email"
                                 name="email"
-                                placeholder="Your email"
+                                aria-label="Your email" placeholder="Your email"
                                 value={formData.email}
                                 onChange={(event) =>
                                     setFormData((current) => ({
@@ -197,7 +197,7 @@ export default function Contact() {
                         <motion.textarea
                             whileFocus={{ scale: 1.02 }}
                             name="message"
-                            placeholder="Your message"
+                            aria-label="Your message" placeholder="Your message"
                             rows={5}
                             value={formData.message}
                             onChange={(event) =>
@@ -213,7 +213,7 @@ export default function Contact() {
                             whileHover={{
                                 scale: 1.05,
                                 boxShadow:
-                                    "0 10px 30px rgba(127, 107, 237, 0.3)",
+                                    "0 10px 30px rgba(56, 43, 30, 0.3)",
                             }}
                             whileTap={{ scale: 0.95 }}
                             type="submit"
@@ -226,8 +226,8 @@ export default function Contact() {
                             <p
                                 className={
                                     submitStatus.type === "success"
-                                        ? "text-sm text-green-400"
-                                        : "text-sm text-red-400"
+                                        ? "text-sm text-green-800"
+                                        : "text-sm text-red-800"
                                 }
                             >
                                 {submitStatus.message}
