@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Command, Folder, Terminal, X, FileText, Coffee, User, Cloud } from "lucide-react";
 import { pages, portfolioProjects as projects } from "@/lib/work";
 import { useKeyboard } from "./use-keyboard";
-import { SkySwitch } from "./sky-switch";
+import { drawMove, SkySwitch } from "./sky-switch";
 import ProjectPreview from "./project-preview";
 
 const desktop = [
@@ -22,6 +22,9 @@ export default function Workspace() {
     const path = usePathname();
     const dialog = useRef<HTMLDialogElement>(null);
     const [panel, setPanel] = useState("");
+    const moves = useRef<ReturnType<typeof drawMove>[]>([]);
+    const [move, setMove] = useState<ReturnType<typeof drawMove>>();
+    const [skin, setSkin] = useState(0);
     const [dark, setDark] = useState(false);
     const [query, setQuery] = useState("");
     const [index, setIndex] = useState(0);
@@ -65,6 +68,8 @@ export default function Workspace() {
         if (html.classList.contains("sky-change")) return;
         const next = !html.classList.contains("dark");
         if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            setMove(drawMove(moves.current, move));
+            setSkin((skin + 1 + Math.floor(Math.random() * 3)) % 4);
             html.classList.add("sky-change");
             window.setTimeout(() => html.classList.remove("sky-change"), 1560);
         }
@@ -140,7 +145,7 @@ export default function Workspace() {
 
     return (
         <>
-            <SkySwitch dark={dark} toggle={theme} />
+            <SkySwitch move={move ?? "kick"} skin={skin} dark={dark} toggle={theme} />
             <div className="tools">
                 <button
                     aria-label="Neovim keyboard mode"

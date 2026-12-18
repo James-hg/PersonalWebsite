@@ -78,6 +78,35 @@ const assert = require("node:assert/strict");
             console.log("Transferred resources", bytes);
             await page.screenshot({ path: "home-" + width + ".png", fullPage: true });
         }
+        await page.goto("/");
+        await page.locator(".computer").waitFor();
+        const stage = page.locator(".skyStage");
+        const moves = new Set();
+        let skin = null;
+        for (let i = 0; i < 4; i++) {
+            const toggle = stage.locator(".skySwitch");
+            const dark = await toggle.getAttribute("aria-pressed") === "true";
+            await toggle.press("Enter");
+            await page.waitForSelector("html.sky-change");
+            const move = await stage.getAttribute("data-move");
+            moves.add(move);
+            const finish = await stage.getAttribute("data-skin");
+            assert.notEqual(finish, skin);
+            skin = finish;
+            const active = stage.locator(dark ? ".day" : ".night");
+            const prop = active.locator(move === "kick" ? ".kick" : ".gear");
+            await page.waitForFunction(el => Number(getComputedStyle(el).opacity) > 0.5, await prop.elementHandle(), { timeout: 2000 });
+            await page.waitForSelector("html:not(.sky-change)");
+            assert.equal(await toggle.getAttribute("aria-pressed"), String(!dark));
+            assert((await active.boundingBox()).x < (await stage.locator(".hideout").boundingBox()).x);
+        }
+        assert.deepEqual([...moves].sort(), ["burst", "kick", "pulse", "sniper"]);
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        const toggle = stage.locator(".skySwitch");
+        const before = await toggle.getAttribute("aria-pressed");
+        await toggle.press("Enter");
+        assert.notEqual(await toggle.getAttribute("aria-pressed"), before);
+        assert.equal(await page.locator("html.sky-change").count(), 0);
         assert.deepEqual(errors, []);
     } finally {
         await browser.close();
