@@ -1,3 +1,4 @@
+import { skillCategories } from "@/lib/skills";
 import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta("resume");
 import Link from "next/link";
@@ -86,12 +87,6 @@ const projects = [
     },
 ];
 
-const skills = [
-    ["Programming languages", "Python, Java, TypeScript, JavaScript, C/C++, SQL"],
-    ["Developer tools", "FastAPI, Flask, Spring Boot, React, Node.js, Tailwind CSS, generative AI APIs, Google Cloud APIs"],
-    ["Web development", "Docker, PostgreSQL, AWS (learning), Git, Vercel, REST APIs, Nginx"],
-];
-
 type Entry = { title: string; href?: string; date: string; subtitle: string; bullets?: string[] };
 
 function EntryBlock({ title, date, subtitle, href, bullets }: Entry) {
@@ -143,8 +138,8 @@ export default function Resume() {
             </section>
             <section>
                 <h2>Skills</h2>
-                <dl>{skills.map(([name, list]) =>
-                    <div key={name}><dt>{name}</dt><dd>{list}</dd></div>
+                <dl>{skillCategories.map(({ title, skills }) =>
+                    <div key={title}><dt>{title}</dt><dd>{skills.join(", ")}</dd></div>
                 )}</dl>
             </section>
         </main>

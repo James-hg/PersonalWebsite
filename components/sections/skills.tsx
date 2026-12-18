@@ -2,34 +2,9 @@
 
 import { motion } from 'framer-motion'
 
-export default function Skills() {
-  const skillCategories = [
-    {
-      title: 'Backend',
-      skills: ['Python', 'Java', 'FastAPI', 'Spring Boot', 'Pydantic', 'SQLAlchemy', 'REST APIs', 'JWT/OAuth2'],
-    },
-    {
-      title: 'Frontend',
-      skills: ['React', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS', 'CSS', 'JavaFX', 'FXML'],
-    },
-    {
-      title: 'DevOps & Tools',
-      skills: ['Docker', 'Docker Compose', 'Nginx', 'Maven', 'npm', 'Vercel', 'Git', 'Webpack'],
-    },
-    {
-      title: 'Databases & Data',
-      skills: ['PostgreSQL', 'SQLite', 'SQL', 'Drizzle ORM', 'Supabase', 'Database Design', 'Performance Analysis'],
-    },
-    {
-      title: 'AI & Cloud APIs',
-      skills: ['Google Gemini API', 'Google Cloud TTS', 'Google Auth', 'Google Cloud Monitoring'],
-    },
-    {
-      title: 'Systems & Testing',
-      skills: ['C++', 'Assembly', 'Makefile', 'Valgrind', 'Jest', 'Vitest', 'React Testing Library', 'JaCoCo'],
-    },
-  ]
+import { skillCategories } from '@/lib/skills'
 
+export default function Skills() {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -58,12 +33,12 @@ export default function Skills() {
         viewport={{ once: true }}
         className="max-w-5xl mx-auto w-full"
       >
-        <motion.h2 variants={itemVariants} className="text-4xl md:text-5xl font-bold text-foreground mb-12">
+        <motion.h1 variants={itemVariants} className="text-4xl md:text-5xl font-bold text-foreground mb-12">
           Skills & Technologies
-        </motion.h2>
+        </motion.h1>
 
         <p className="mb-10 max-w-2xl text-xl">
-          I’m currently learning AWS. I’m interested in how cloud services handle deployment, networking and monitoring for backend applications.
+          I build backend services and deploy them with Docker. I’m learning AWS by exploring how Smart Habit could use Amazon SQS to queue work and CloudWatch to track delays.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {skillCategories.map((category) => (
@@ -73,7 +48,7 @@ export default function Skills() {
               whileHover={{ y: -10 }}
               className="p-6 bg-card border border-border rounded-xl transition-all"
             >
-              <h3 className="text-xl font-bold text-foreground mb-4">{category.title}</h3>
+              <h2 className="text-xl font-bold text-foreground mb-4">{category.title}</h2>
               <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill) => (
                   <motion.span
