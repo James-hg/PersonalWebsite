@@ -1,18 +1,17 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import RootFrame from "@/components/root-frame";
 
 import "./globals.css";
-
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+import "./portfolio.css";
+import "./desktop.css";
+import Script from "next/script";
 
 export const metadata: Metadata = {
-    title: "James Hoang Portfolio",
+    metadataBase: new URL("https://www.jameshoang.com"),
+    title: "James Hoang — Software Developer",
     description:
-        "Backend-focused CS student showcasing projects, skills, and experience",
-    generator: "v0.app",
+        "James Hoang, SFU Computing Science student and Stoney Creek Tech Lead at SFU Blueprint. Projects in backend development, cloud computing and games.",
 };
 
 export default function RootLayout({
@@ -21,9 +20,19 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en">
+        <html lang="en" suppressHydrationWarning>
+            <head>
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `try{const theme=localStorage.getItem("jh-theme");document.documentElement.classList.toggle("dark",theme?theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches)}catch{}`,
+                    }}
+                />
+            </head>
             <body className="font-sans antialiased">
                 <RootFrame>{children}</RootFrame>
+                {process.env.VERCEL_ENV === "production" && (
+                    <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
+                )}
             </body>
         </html>
     );
