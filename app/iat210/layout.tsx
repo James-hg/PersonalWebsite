@@ -1,0 +1,3 @@
+import { pageMeta } from "@/lib/seo";
+export const metadata = pageMeta("iat210");
+export default function Layout({children}:{children:React.ReactNode}) {return children;}
