@@ -32,7 +32,7 @@ export default function ProjectPreview({
             <p className="mono">{project.stack}</p>
             <h2>{project.name}</h2>
             <p>{highlights[project.id] || project.summary}</p>
-            {project.id === "smart-habit" && <CalendarPreview />}
+            {project.id === "getshitdone" && <CalendarPreview />}
             {project.id === "bukicuti" && <ShopPreview />}
             {project.id === "quizzz" && <Practice />}
             {project.id === "mountfinance" && (

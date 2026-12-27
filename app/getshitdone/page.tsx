@@ -1,17 +1,17 @@
 import { pageMeta } from "@/lib/seo";
-export const metadata = pageMeta("smart-habit");
+export const metadata = pageMeta("getshitdone");
 import CaseStudy from "@/components/case-study";
 import { CalendarPreview } from "@/components/previews";
 
 
 
-export default function SmartHabit() {
+export default function GetShitDone() {
     return (
         <CaseStudy title="GetShitDone" label="In development · Calendar foundation"
             intro="If a new meeting lands on top of your study time, where should that study session go? I’m designing a calendar that helps you make that decision."
             links={[["View code", "https://github.com/James-hg/GetShitDone"]]}
             teaser="The web and API foundations are running. Accounts are the current milestone; event editing, recurrence and adaptive scheduling come later.">
-            <p className="mono">Previously Smart Habit · Illustrative calendar preview</p>
+            <p className="mono">Illustrative calendar preview</p>
             <CalendarPreview/>
             <section>
                 <h2>Start with the day</h2>

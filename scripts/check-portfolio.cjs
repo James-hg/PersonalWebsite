@@ -41,6 +41,16 @@ for (const slug of ["acoustictor", "shipyard", "coop-desk", "cloudpath", "french
     assert(pages.get("/").querySelector('a.project[href="/' + slug + '"]'), "Missing project card: " + slug);
     assert(pages.get("/" + slug).querySelectorAll(".projectChapters section").length === 3);
 }
+assert(pages.has("/getshitdone"));
+assert(!pages.has("/smart-habit"));
+assert(pages.get("/").querySelector('a.project[href="/getshitdone"]'));
+const redirects = JSON.parse(readFileSync(".next/routes-manifest.json", "utf8")).redirects;
+for (const [source, destination] of [
+    ["/smart-habit", "/getshitdone"],
+    ["/share/smart-habit", "/share/getshitdone"],
+]) {
+    assert(redirects.some((redirect) => redirect.source === source && redirect.destination === destination && redirect.statusCode === 308));
+}
 assert(pages.get("/").querySelector('a[href="/xp"] .winBadge'));
 assert.equal(pages.get("/").querySelectorAll(".rackets li").length, 3);
 console.log("Checked local links and metadata for", pages.size, "pages");

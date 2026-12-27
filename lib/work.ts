@@ -98,7 +98,7 @@ export const projects = [
 
 export const upcoming = [
     {
-        id: "smart-habit",
+        id: "getshitdone",
         name: "GetShitDone",
         icon: CalendarDays,
         art: "habitArt",
