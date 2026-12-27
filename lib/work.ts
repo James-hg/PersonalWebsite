@@ -32,10 +32,10 @@ export const projects = [
     },
     {
         id: "novel-to-audio",
-        name: "Novel to Audio",
+        name: "Leaf",
         groups: ["Systems"],
-        stack: "Python · Beautiful Soup · pydub",
-        summary: "Automate audiobook production, chapter by chapter.",
+        stack: "Python · FastAPI · SQLite",
+        summary: "Read, write and listen to novels in one local library.",
         icon: AudioLines,
     },
     {
@@ -75,14 +75,14 @@ export const projects = [
 export const upcoming = [
     {
         id: "smart-habit",
-        name: "Smart Habit",
-        stack: "Calendar design · Interactive preview",
+        name: "GetShitDone",
+        stack: "Spring Boot · Next.js · In development",
         summary: "A calendar that makes room for habits when the rest of your day changes.",
     },
     {
         id: "bukicuti",
-        name: "Bukicuti",
-        stack: "Browser game · Interactive preview",
+        name: "BuKiCuTi",
+        stack: "Next.js · PixiJS · In development",
         summary: "A business simulation about the hours, money and knowledge behind a small shop.",
     },
 ];

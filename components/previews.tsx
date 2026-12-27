@@ -6,7 +6,7 @@ import { CookingPot, Clock, Lock, BookOpen, Check } from "lucide-react";
 export function CalendarPreview() {
     const [meeting, setMeeting] = useState(false);
     return (
-        <section className="demo habitArt" aria-label="Smart Habit concept">
+        <section className="demo habitArt" aria-label="GetShitDone concept">
             <div className="sheet">
                 <p className="mono">Concept preview · Today</p>
                 <h2>Monday</h2>
@@ -29,7 +29,7 @@ export function ShopPreview() {
     const cash = served * 8 + (studied ? served * 4 : 0);
     const closed = hours === 3;
     return (
-        <section className="demo shopArt" aria-label="Bukicuti concept">
+        <section className="demo shopArt" aria-label="BuKiCuTi concept">
             <div className="sheet shop">
                 <p className="mono">Concept preview · Day 01</p>
                 <h2>Grandpa’s Hotpot</h2>

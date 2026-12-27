@@ -7,9 +7,11 @@ import { CalendarPreview } from "@/components/previews";
 
 export default function SmartHabit() {
     return (
-        <CaseStudy title="Smart Habit" label="In progress · Calendar design"
+        <CaseStudy title="GetShitDone" label="In development · Calendar foundation"
             intro="If a new meeting lands on top of your study time, where should that study session go? I’m designing a calendar that helps you make that decision."
-            teaser="The first milestone is a working calendar on desktop and iPhone. I’ll share it here when it’s ready to try.">
+            links={[["View code", "https://github.com/James-hg/GetShitDone"]]}
+            teaser="The web and API foundations are running. Accounts are the current milestone; event editing, recurrence and adaptive scheduling come later.">
+            <p className="mono">Previously Smart Habit · Illustrative calendar preview</p>
             <CalendarPreview/>
             <section>
                 <h2>Start with the day</h2>
@@ -17,7 +19,7 @@ export default function SmartHabit() {
                 <h3>What comes next</h3>
                 <p>The longer-term plan is to turn goals into flexible activities, protect sleep and use focus timers for study sessions. You’ll be able to change the plan yourself.</p>
                 <h3>Behind the calendar</h3>
-                <p>I’m planning a Java Spring Boot backend with PostgreSQL. Once the calendar works, a separate Java worker will look for time slots that fit your commitments and deadlines.</p>
+                <p>The foundation pairs a Java Spring Boot API with a Next.js frontend and PostgreSQL. The architecture separates identity, preferences, calendar, feed and onboarding into modules. Calendar rules will preserve local time and its time zone so recurring events can follow the intended wall-clock time. Adaptive scheduling is a later milestone.</p>
             </section>
         </CaseStudy>
     );

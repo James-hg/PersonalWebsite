@@ -8,7 +8,7 @@ const highlights: Record<string, string> = {
     pathfinder:
         "At StormHacks, we connected Gemini to Maps so a plain-language request could become a route.",
     "novel-to-audio":
-        "A Python pipeline cleans chapters before Google Cloud Text-to-Speech reads them aloud.",
+        "Leaf brings reading, local writing and narration together in a FastAPI and SQLite library.",
     mountfinance: "A hackathon finance tracker built around a FastAPI backend and PostgreSQL.",
     "red-corridor": "A JavaFX stealth game about timing your moves through a maze.",
     cmpt295: "I used Valgrind to study the effects of memory access and compiler optimizations.",

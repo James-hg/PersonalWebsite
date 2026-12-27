@@ -8,8 +8,8 @@ export const pagesForSharing: Record<string, [string, string]> = {
     contact: ["Contact", "Get in touch about software engineering, co-ops or collaboration."],
     about: ["About me", "From early coding projects to Tech Lead at SFU Blueprint."],
     skills: ["Skills", "The tools I use for backend systems, web development and cloud computing."],
-    bukicuti: ["Bukicuti", "Try a sample shift in a small business simulation."],
-    "smart-habit": ["Smart Habit", "A calendar concept for flexible study plans and daily routines."],
+    bukicuti: ["BuKiCuTi", "Try a sample shift in a small business simulation."],
+    "smart-habit": ["GetShitDone", "A calendar foundation for tasks, habits and adaptive schedules. In development."],
 };
 for (const project of projects) pagesForSharing[project.id] = [project.name, project.summary];
 
