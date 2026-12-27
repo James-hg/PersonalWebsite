@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { projects } from "./work";
 
 export const pagesForSharing: Record<string, [string, string]> = {
+    acoustictor: ["Acoustictor", "A guitar workspace exploring playable arrangements and tablature. In development."],
+    shipyard: ["Shipyard", "A workspace concept for project context, roadmaps and agent handoffs."],
+    "coop-desk": ["Co-op Desk", "A local workspace for preparing application documents and tracking submissions."],
     home: ["James Hoang", "Computing Science at SFU. Backend development, cloud computing and games."],
     projects: ["Selected work", "Explore my apps, systems, hackathons and games."],
     resume: ["Resume", "My education, experience, projects and technical skills."],

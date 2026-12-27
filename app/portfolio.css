@@ -231,3 +231,13 @@
 @media (max-width: 520px) {
     .filters { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
 }
+
+/* Project notes follow the portfolio’s printed-manual treatment. */
+.projectStack { border-block: 1px solid var(--line); padding-block: 16px; }
+.projectChapters { counter-reset: chapter; }
+.projectChapters section { position: relative; padding-left: 58px; }
+.projectChapters .chapterNumber { position: absolute; left: 0; top: 4px; margin: 0; font-size: 14px; opacity: .65; }
+@media (max-width: 480px) {
+    .projectChapters section { padding-left: 0; }
+    .projectChapters .chapterNumber { position: static; margin-bottom: 12px; }
+}
