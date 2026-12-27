@@ -1,6 +1,14 @@
-import { AudioLines, BriefcaseBusiness, CalendarDays, Guitar, Network, Store, ChartNoAxesCombined, ChartCandlestick, Ghost, Shield, Waves } from "lucide-react";
+import { AudioLines, BriefcaseBusiness, CalendarDays, Cloud, Guitar, Network, Store, ChartNoAxesCombined, ChartCandlestick, Ghost, Shield, Waves } from "lucide-react";
 
 export const projects = [
+    {
+        id: "cloudpath",
+        name: "CloudPath",
+        groups: ["Apps", "Systems"],
+        stack: "React · Spring Boot · SQLite · Tauri",
+        summary: "Learn AWS with lessons, local labs and a study calendar in a Mac app.",
+        icon: Cloud,
+    },
     {
         id: "coop-desk",
         name: "Co-op Desk",
@@ -44,7 +52,7 @@ export const projects = [
         groups: ["Systems"],
         stack: "Python · FastAPI · SQLite",
         summary: "Read, write and listen to novels in one local library.",
-        icon: AudioLines, BriefcaseBusiness, CalendarDays, Guitar, Network, Store,
+        icon: AudioLines,
     },
     {
         id: "mountfinance",
