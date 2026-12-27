@@ -10,7 +10,7 @@ export default function Quizzz() {
     return (
         <CaseStudy title="Quizzz" label="Study tools · Full-stack"
             intro="I built Quizzz for the gap between classes. Pick a course, choose 5, 10 or 20 minutes, and start a review you can pause and resume."
-            links={[["View code", "https://github.com/James-hg/quizzz"], ["Live demo", "https://quizzz.jameshoang.com/"]]}>
+            links={[["View code", "https://github.com/James-hg/quizzz"]]}>
             <Practice/>
             <Architecture name="quizzz"/>
             <section>

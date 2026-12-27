@@ -5,7 +5,8 @@ export const metadata = pageMeta("coop-desk");
 export default function Project() {
     return (
         <CaseStudy title="Co-op Desk" label="Local application · Application workflow"
-            intro="A personal workspace for turning job postings into reviewed application packages and keeping track of what has actually been submitted.">
+            intro="A personal workspace for turning job postings into reviewed application packages and keeping track of what has actually been submitted."
+            links={[["View code", "https://github.com/James-hg/coop-desk"]]}>
             <p className="mono projectStack">Java desktop · FastAPI · SQLite</p>
             <div className="projectChapters">
                 <section>

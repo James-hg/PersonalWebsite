@@ -6,7 +6,8 @@ export const metadata = pageMeta("frenchmate");
 export default function FrenchMate() {
     return (
         <CaseStudy title="FrenchMate" label="Mac application · French study companion"
-            intro="Following a French class and studying it afterwards are different jobs. FrenchMate connects them: live transcription, recorded lectures, editable notes and vocabulary practice in one local Mac app.">
+            intro="Following a French class and studying it afterwards are different jobs. FrenchMate connects them: live transcription, recorded lectures, editable notes and vocabulary practice in one local Mac app."
+            links={[["View code", "https://github.com/James-hg/FrenchMate"]]}>
             <p className="mono projectStack">Java 25 · JavaFX · SQLite · Swift · whisper.cpp · Ollama</p>
             <div className="projectChapters">
                 <section>

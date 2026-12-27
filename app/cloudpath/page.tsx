@@ -6,7 +6,8 @@ export const metadata = pageMeta("cloudpath");
 export default function CloudPath() {
     return (
         <CaseStudy title="CloudPath" label="Mac application · AWS study companion"
-            intro="I wanted one place to learn AWS, plan study time and keep track of what I understood. CloudPath brings lessons, practice, notes and a calendar into a local Mac app.">
+            intro="I wanted one place to learn AWS, plan study time and keep track of what I understood. CloudPath brings lessons, practice, notes and a calendar into a local Mac app."
+            links={[["View code", "https://github.com/James-hg/CloudPath"]]}>
             <p className="mono projectStack">React · TypeScript · Spring Boot · SQLite · Tauri</p>
             <div className="projectChapters">
                 <section>

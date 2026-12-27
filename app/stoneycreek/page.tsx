@@ -9,7 +9,7 @@ export default function StoneyCreek() {
     return (
         <CaseStudy title="Stoney Creek" label="SFU Blueprint · Tech Lead"
             intro="I lead the technical work on a platform that helps the Stoney Creek team review incident reports, see where they happened and follow what changed."
-            links={[["Visit Stoney Creek", "https://stoneycreek.onrender.com/"]]}>
+            links={[["Visit Stoney Creek", "https://stoneycreek.onrender.com/"], ["View code", "https://github.com/SFU-Blueprint/StoneyCreek"]]}>
             <Architecture name="creek"/>
             <section>
                 <h2>My path</h2>
