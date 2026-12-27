@@ -259,3 +259,6 @@
     color: #203f35;
 }
 .cloudpath .emblem { flex-direction: column; font-family: Georgia, serif; }
+
+.frenchmate { background: #e5c8b8; color: #513129; }
+.frenchmate .emblem { flex-direction: column; font-family: Georgia, serif; }

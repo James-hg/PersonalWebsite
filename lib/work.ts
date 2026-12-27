@@ -1,6 +1,14 @@
-import { AudioLines, BriefcaseBusiness, CalendarDays, Cloud, Guitar, Network, Store, ChartNoAxesCombined, ChartCandlestick, Ghost, Shield, Waves } from "lucide-react";
+import { AudioLines, BriefcaseBusiness, CalendarDays, Cloud, Languages, Guitar, Network, Store, ChartNoAxesCombined, ChartCandlestick, Ghost, Shield, Waves } from "lucide-react";
 
 export const projects = [
+    {
+        id: "frenchmate",
+        name: "FrenchMate",
+        groups: ["Apps", "Systems"],
+        stack: "JavaFX · SQLite · whisper.cpp · Ollama",
+        summary: "Turn French classes into searchable transcripts, notes and study cards on a Mac.",
+        icon: Languages,
+    },
     {
         id: "cloudpath",
         name: "CloudPath",
