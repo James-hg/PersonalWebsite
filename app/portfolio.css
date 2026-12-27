@@ -233,7 +233,7 @@
 }
 
 /* Project notes follow the portfolio’s printed-manual treatment. */
-.projectStack { border-block: 1px solid var(--line); padding-block: 16px; }
+.projectStack { border-block: 1px solid currentColor; padding-block: 16px; }
 .projectChapters { counter-reset: chapter; }
 .projectChapters section { position: relative; padding-left: 58px; }
 .projectChapters .chapterNumber { position: absolute; left: 0; top: 4px; margin: 0; font-size: 14px; opacity: .65; }
@@ -241,3 +241,15 @@
     .projectChapters section { padding-left: 0; }
     .projectChapters .chapterNumber { position: static; margin-bottom: 12px; }
 }
+
+.coop-desk { background: #e7cf9b; color: #3b321e; }
+.coop-desk .emblem { flex-direction: column; font-family: Georgia, serif; }
+.guitarArt { background: #d7ad82; color: #402c20; }
+.guitarArt strong { font-family: Georgia, serif; font-style: italic; }
+.shipyardArt {
+    background-color: #c4d4d5;
+    background-image: linear-gradient(#263f4620 1px, transparent 1px), linear-gradient(90deg, #263f4620 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: #263f46;
+}
+.projectStatus { display: block; margin-top: 18px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
