@@ -2,6 +2,8 @@ import { portfolioProjects as projects } from "@/lib/work";
 import { Practice, CalendarPreview, ShopPreview } from "./previews";
 
 const highlights: Record<string, string> = {
+    frenchmate: "A local JavaFX study companion for French classes: whisper.cpp transcribes, Ollama helps draft notes, and SQLite keeps the lecture library and spaced vocabulary practice on this Mac.",
+    cloudpath: "My local AWS study companion: lessons, practice, Markdown notes and a study calendar. React and Spring Boot share a SQLite workspace inside a Tauri Mac app. The labs run locally without provisioning AWS resources.",
     acoustictor: "A guitar tool in development. The current foundation covers musical data, fretboard voicings and notation export; the full studio comes later.",
     shipyard: "A concept for shared project context, roadmaps and agent handoffs. The application and MCP integration are still planned.",
     "coop-desk": "A local Java desktop and FastAPI workspace for reviewed application packages and destination-specific submission tracking.",
@@ -30,7 +32,7 @@ export default function ProjectPreview({
             <p className="mono">{project.stack}</p>
             <h2>{project.name}</h2>
             <p>{highlights[project.id] || project.summary}</p>
-            {project.id === "smart-habit" && <CalendarPreview />}
+            {project.id === "getshitdone" && <CalendarPreview />}
             {project.id === "bukicuti" && <ShopPreview />}
             {project.id === "quizzz" && <Practice />}
             {project.id === "mountfinance" && (

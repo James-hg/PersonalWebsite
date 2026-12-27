@@ -253,3 +253,12 @@
     color: #263f46;
 }
 .projectStatus { display: block; margin-top: 18px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+
+.cloudpath {
+    background: #c5d8c2;
+    color: #203f35;
+}
+.cloudpath .emblem { flex-direction: column; font-family: Georgia, serif; }
+
+.frenchmate { background: #e5c8b8; color: #513129; }
+.frenchmate .emblem { flex-direction: column; font-family: Georgia, serif; }

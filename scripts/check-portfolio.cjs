@@ -34,12 +34,22 @@ for (const [path, dom] of pages) {
         );
     }
 }
-assert.equal(pages.get("/").querySelectorAll("#work .project").length, 10);
+assert.equal(pages.get("/").querySelectorAll("#work .project").length, 12);
 assert.equal(pages.get("/").querySelectorAll("#in-progress .project").length, 4);
-for (const slug of ["acoustictor", "shipyard", "coop-desk"]) {
+for (const slug of ["acoustictor", "shipyard", "coop-desk", "cloudpath", "frenchmate"]) {
     assert(pages.has("/" + slug), "Missing project page: " + slug);
     assert(pages.get("/").querySelector('a.project[href="/' + slug + '"]'), "Missing project card: " + slug);
     assert(pages.get("/" + slug).querySelectorAll(".projectChapters section").length === 3);
+}
+assert(pages.has("/getshitdone"));
+assert(!pages.has("/smart-habit"));
+assert(pages.get("/").querySelector('a.project[href="/getshitdone"]'));
+const redirects = JSON.parse(readFileSync(".next/routes-manifest.json", "utf8")).redirects;
+for (const [source, destination] of [
+    ["/smart-habit", "/getshitdone"],
+    ["/share/smart-habit", "/share/getshitdone"],
+]) {
+    assert(redirects.some((redirect) => redirect.source === source && redirect.destination === destination && redirect.statusCode === 308));
 }
 assert(pages.get("/").querySelector('a[href="/xp"] .winBadge'));
 assert.equal(pages.get("/").querySelectorAll(".rackets li").length, 3);

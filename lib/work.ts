@@ -1,6 +1,22 @@
-import { AudioLines, BriefcaseBusiness, CalendarDays, Guitar, Network, Store, ChartNoAxesCombined, ChartCandlestick, Ghost, Shield, Waves } from "lucide-react";
+import { AudioLines, BriefcaseBusiness, CalendarDays, Cloud, Languages, Guitar, Network, Store, ChartNoAxesCombined, ChartCandlestick, Ghost, Shield, Waves } from "lucide-react";
 
 export const projects = [
+    {
+        id: "frenchmate",
+        name: "FrenchMate",
+        groups: ["Apps", "Systems"],
+        stack: "JavaFX · SQLite · whisper.cpp · Ollama",
+        summary: "Turn French classes into searchable transcripts, notes and study cards on a Mac.",
+        icon: Languages,
+    },
+    {
+        id: "cloudpath",
+        name: "CloudPath",
+        groups: ["Apps", "Systems"],
+        stack: "React · Spring Boot · SQLite · Tauri",
+        summary: "Learn AWS with lessons, local labs and a study calendar in a Mac app.",
+        icon: Cloud,
+    },
     {
         id: "coop-desk",
         name: "Co-op Desk",
@@ -44,7 +60,7 @@ export const projects = [
         groups: ["Systems"],
         stack: "Python · FastAPI · SQLite",
         summary: "Read, write and listen to novels in one local library.",
-        icon: AudioLines, BriefcaseBusiness, CalendarDays, Guitar, Network, Store,
+        icon: AudioLines,
     },
     {
         id: "mountfinance",
@@ -82,7 +98,7 @@ export const projects = [
 
 export const upcoming = [
     {
-        id: "smart-habit",
+        id: "getshitdone",
         name: "GetShitDone",
         icon: CalendarDays,
         art: "habitArt",
