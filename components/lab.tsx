@@ -100,7 +100,7 @@ export function CloudLab() {
         <section className="wrap journal" id="cloud">
             <h2>Cloud Lab</h2>
             <p>
-                I’m learning AWS by exploring how I’d deploy Smart Habit. What happens to new requests when
+                I’m learning AWS by exploring how I’d deploy GetShitDone. What happens to new requests when
                 a worker goes offline? Pause the worker, queue a few plans and bring it back.
             </p>
             <Architecture name="cloud" />

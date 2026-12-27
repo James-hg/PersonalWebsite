@@ -2,13 +2,16 @@ import { portfolioProjects as projects } from "@/lib/work";
 import { Practice, CalendarPreview, ShopPreview } from "./previews";
 
 const highlights: Record<string, string> = {
+    acoustictor: "A guitar tool in development. The current foundation covers musical data, fretboard voicings and notation export; the full studio comes later.",
+    shipyard: "A concept for shared project context, roadmaps and agent handoffs. The application and MCP integration are still planned.",
+    "coop-desk": "A local Java desktop and FastAPI workspace for reviewed application packages and destination-specific submission tracking.",
     stoneycreek:
         "As Tech Lead, I’ve worked on incident maps, access controls, webhooks and a history of report changes.",
     xp: "1st place at XHacks 2026. A Java server validates puzzles while Python generates content.",
     pathfinder:
         "At StormHacks, we connected Gemini to Maps so a plain-language request could become a route.",
     "novel-to-audio":
-        "A Python pipeline cleans chapters before Google Cloud Text-to-Speech reads them aloud.",
+        "Leaf brings reading, local writing and narration together in a FastAPI and SQLite library.",
     mountfinance: "A hackathon finance tracker built around a FastAPI backend and PostgreSQL.",
     "red-corridor": "A JavaFX stealth game about timing your moves through a maze.",
     cmpt295: "I used Valgrind to study the effects of memory access and compiler optimizations.",

@@ -38,7 +38,7 @@ export default function Skills() {
         </motion.h1>
 
         <p className="mb-10 max-w-2xl text-xl">
-          I build backend services and deploy them with Docker. I’m learning AWS by exploring how Smart Habit could use Amazon SQS to queue work and CloudWatch to track delays.
+          I build backend services and deploy them with Docker. I’m learning AWS by exploring how GetShitDone could use Amazon SQS to queue work and CloudWatch to track delays.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {skillCategories.map((category) => (

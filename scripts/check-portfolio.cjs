@@ -34,7 +34,13 @@ for (const [path, dom] of pages) {
         );
     }
 }
-assert.equal(pages.get("/").querySelectorAll(".project").length, 11);
+assert.equal(pages.get("/").querySelectorAll("#work .project").length, 10);
+assert.equal(pages.get("/").querySelectorAll("#in-progress .project").length, 4);
+for (const slug of ["acoustictor", "shipyard", "coop-desk"]) {
+    assert(pages.has("/" + slug), "Missing project page: " + slug);
+    assert(pages.get("/").querySelector('a.project[href="/' + slug + '"]'), "Missing project card: " + slug);
+    assert(pages.get("/" + slug).querySelectorAll(".projectChapters section").length === 3);
+}
 assert(pages.get("/").querySelector('a[href="/xp"] .winBadge'));
 assert.equal(pages.get("/").querySelectorAll(".rackets li").length, 3);
 console.log("Checked local links and metadata for", pages.size, "pages");

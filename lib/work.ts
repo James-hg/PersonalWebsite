@@ -1,6 +1,14 @@
-import { AudioLines, ChartNoAxesCombined, ChartCandlestick, Ghost, Shield, Waves } from "lucide-react";
+import { AudioLines, BriefcaseBusiness, CalendarDays, Guitar, Network, Store, ChartNoAxesCombined, ChartCandlestick, Ghost, Shield, Waves } from "lucide-react";
 
 export const projects = [
+    {
+        id: "coop-desk",
+        name: "Co-op Desk",
+        groups: ["Apps", "Systems"],
+        stack: "Java · FastAPI · SQLite",
+        summary: "Prepare application packages and track each submission in a local workspace.",
+        icon: BriefcaseBusiness,
+    },
     {
         id: "stoneycreek",
         name: "Stoney Creek",
@@ -32,11 +40,11 @@ export const projects = [
     },
     {
         id: "novel-to-audio",
-        name: "Novel to Audio",
+        name: "Leaf",
         groups: ["Systems"],
-        stack: "Python · Beautiful Soup · pydub",
-        summary: "Automate audiobook production, chapter by chapter.",
-        icon: AudioLines,
+        stack: "Python · FastAPI · SQLite",
+        summary: "Read, write and listen to novels in one local library.",
+        icon: AudioLines, BriefcaseBusiness, CalendarDays, Guitar, Network, Store,
     },
     {
         id: "mountfinance",
@@ -75,15 +83,39 @@ export const projects = [
 export const upcoming = [
     {
         id: "smart-habit",
-        name: "Smart Habit",
-        stack: "Calendar design · Interactive preview",
+        name: "GetShitDone",
+        icon: CalendarDays,
+        art: "habitArt",
+        status: "In development",
+        stack: "Spring Boot · Next.js · In development",
         summary: "A calendar that makes room for habits when the rest of your day changes.",
     },
     {
         id: "bukicuti",
-        name: "Bukicuti",
-        stack: "Browser game · Interactive preview",
+        name: "BuKiCuTi",
+        icon: Store,
+        art: "shopArt",
+        status: "In development",
+        stack: "Next.js · PixiJS · In development",
         summary: "A business simulation about the hours, money and knowledge behind a small shop.",
+    },
+    {
+        id: "acoustictor",
+        name: "Acoustictor",
+        stack: "React · Vite · TypeScript",
+        summary: "A guitar workspace exploring playable arrangements and tablature.",
+        icon: Guitar,
+        art: "guitarArt",
+        status: "In development",
+    },
+    {
+        id: "shipyard",
+        name: "Shipyard",
+        stack: "Developer tools · MCP concept",
+        summary: "A shared home for project context, roadmaps and development handoffs.",
+        icon: Network,
+        art: "shipyardArt",
+        status: "Concept",
     },
 ];
 export const portfolioProjects = [...projects, ...upcoming];
