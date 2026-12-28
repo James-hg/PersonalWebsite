@@ -9,49 +9,7 @@ export function drawMove(remaining: Move[], previous?: Move) {
     return next;
 }
 
-function Gear({ move }: { move: Move }) {
-    return (
-        <g className="gear">
-            <g fill="#424b50">
-                <path d="M11 40Q14 5 55 5Q98 4 102 40L98 55H89L84 38L22 41Z" />
-                <path d="M38 10L56 5L72 7L67 31L42 32Z" fill="var(--paint)" />
-                <path d="M5 34L88 28L93 40L7 46Z" fill="#252832" />
-                <path d="M13 38L64 34" stroke="var(--trim)" />
-                <rect x="84" y="30" width="20" height="29" rx="6" />
-                <path d="M90 39H98M90 45H98M90 51H98" stroke="#fff8dc" />
-            </g>
-            <g className="blaster" fill="var(--paint)">
-                {move === "sniper" ? (
-                    <>
-                        <path d="M-101 83H-32" strokeWidth="7" />
-                        <path d="M-108 77H-87V89H-108ZM-33 71H27V84H-33Z" fill="#465459" />
-                        <path d="M-52 75V57H-23V61H8V57H23V72H8V68H-23V75Z" />
-                        <path d="M-45 62V70" stroke="var(--trim)" strokeWidth="5" />
-                        <path d="M-60 78H33L48 85L75 77V99L37 93L22 104H10L16 91H-60Z" />
-                    </>
-                ) : move === "burst" ? (
-                    <>
-                        <path d="M-85 82H-38M-69 81V68L-60 80" strokeWidth="6" />
-                        <path d="M-23 87Q-24 103-40 108L-33 120Q-7 112-6 87Z" fill="#465459" />
-                        <path d="M-55 75H-16V69H31L43 79L73 76V101L35 90H23L28 106H16L9 91H-55Z" />
-                        <path d="M-47 81H-27M-29 108L-22 114" stroke="var(--trim)" strokeWidth="5" />
-                    </>
-                ) : (
-                    <>
-                        <path d="M-84 65L-28 71L16 54L9 73L72 64L56 86L73 96L18 94L4 111L-6 91H-54Z" />
-                        <path d="M-77 98L-54 83L-15 82L-47 98Z" fill="var(--trim)" />
-                        <path d="M-62 74L-29 78L-8 69" stroke="var(--trim)" strokeWidth="5" />
-                    </>
-                )}
-                <path d="M-7 79L-1 87L5 79L11 87" stroke="var(--trim)" strokeWidth="5" />
-                <path d="M32 86Q23 77 31 73Q39 69 46 81Q56 99 37 101Q25 100 32 86Z" fill="#fff8dc" />
-                <path className="flash" d="M-80 80L-115 58L-111 74L-147 81L-112 89L-121 105Z" fill="var(--trim)" />
-            </g>
-        </g>
-    );
-}
-
-function Luminary({ sun, move }: { sun: boolean; move?: Move }) {
+function Luminary({ sun }: { sun: boolean; move?: Move }) {
     return (
         <svg
             viewBox="0 0 120 120"
@@ -61,14 +19,6 @@ function Luminary({ sun, move }: { sun: boolean; move?: Move }) {
             strokeLinecap="round"
             strokeLinejoin="round"
         >
-            {move === "kick" && <g className="kick">
-                <path d="M44 84Q26 65 -16 69" strokeWidth="8" />
-                <g transform="translate(-31 0)">
-                    <path d="M18 53L18 80Q-13 85-16 77Q-18 69-7 66L1 54Z" fill="var(--paint)" />
-                    <path d="M-16 75H18V81H-12Z" fill="#fff8dc" />
-                    <path d="M-5 64L1 67M0 59L6 62" />
-                </g>
-            </g>}
             {sun ? (
                 <>
                     {Array.from({ length: 12 }, (_, i) => (
@@ -128,7 +78,7 @@ function Luminary({ sun, move }: { sun: boolean; move?: Move }) {
                     <path d="M32 73L30 77M38 74L36 78" stroke="#e57950" />
                 </g>
             </g>
-            {move && move !== "kick" && <Gear move={move} />}
+
         </svg>
     );
 }
@@ -170,18 +120,10 @@ export function SkySwitch({ dark, toggle, move, skin }: { move: Move; skin: numb
                     />
                     <path d="M26 76H65M78 76H89" stroke="currentColor" />
                 </svg>
-                <i className="tracer" aria-hidden="true" />
-                <svg className="pow" aria-hidden="true" viewBox="0 0 100 100">
-                    <path
-                        d="M10 15L38 30L51 2L60 31L94 10L77 45L99 58L70 64L81 96L48 78L20 99L26 65L1 54L23 44Z"
-                        stroke="#252018"
-                        strokeWidth="3"
-                        fill="#ff6539"
-                    />
-                    <path
-                        d="M29 33L49 42L65 25L61 49L81 60L55 60L48 77L41 57L20 55L37 47Z"
-                        fill="#fff2ac"
-                    />
+                <svg className="skyHearts" aria-hidden="true" viewBox="0 0 100 100">
+                    <path d="M50 82C42 74 15 57 15 38C15 22 34 16 50 33C66 16 85 22 85 38C85 57 58 74 50 82Z" fill="#f17b78" stroke="#252018" strokeWidth="3" />
+                    <path d="M14 10l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#ffc84c" />
+                    <path d="M85 7l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#ffc84c" />
                 </svg>
             </button>
         </div>

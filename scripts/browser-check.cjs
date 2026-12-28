@@ -94,7 +94,7 @@ const assert = require("node:assert/strict");
             assert.notEqual(finish, skin);
             skin = finish;
             const active = stage.locator(dark ? ".day" : ".night");
-            const prop = active.locator(move === "kick" ? ".kick" : ".gear");
+            const prop = stage.locator(".skyHearts");
             await page.waitForFunction(el => Number(getComputedStyle(el).opacity) > 0.5, await prop.elementHandle(), { timeout: 2000 });
             await page.waitForSelector("html:not(.sky-change)");
             assert.equal(await toggle.getAttribute("aria-pressed"), String(!dark));
