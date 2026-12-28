@@ -39,7 +39,8 @@ export default function XPProject() {
                         logic-based challenges, and narrative progression.
                     </p>
 
-                    <div className="flex gap-4 mb-12">
+                    <div className="flex flex-wrap gap-4 mb-12">
+                        <a href="https://github.com/mbuiiiz/escape-from-windows" className="flex items-center gap-2 px-6 py-3 border-2 border-primary rounded-lg font-semibold">View code ↗</a>
                         <motion.a
                             whileHover={{ scale: 1.05 }}
                             href="https://xhacks-2026.vercel.app/"

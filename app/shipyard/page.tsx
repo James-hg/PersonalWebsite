@@ -5,7 +5,8 @@ export const metadata = pageMeta("shipyard");
 export default function Project() {
     return (
         <CaseStudy title="Shipyard" label="Concept · Developer tools"
-            intro="A workspace idea for keeping project plans, progress and development handoffs in one place—especially when AI agents join the team.">
+            intro="A workspace idea for keeping project plans, progress and development handoffs in one place—especially when AI agents join the team."
+            links={[["View code", "https://github.com/James-hg/Shipyard"]]}>
             <p className="mono projectStack">Product planning · MCP integration concept</p>
             <div className="projectChapters">
                 <section>

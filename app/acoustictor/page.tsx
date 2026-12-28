@@ -5,7 +5,8 @@ export const metadata = pageMeta("acoustictor");
 export default function Project() {
     return (
         <CaseStudy title="Acoustictor" label="In development · Guitar tools"
-            intro="A browser-based guitar workspace for turning chord ideas into playable arrangements. I’m building the foundation first: musical data, fretboard voicings and notation export.">
+            intro="A browser-based guitar workspace for turning chord ideas into playable arrangements. I’m building the foundation first: musical data, fretboard voicings and notation export."
+            links={[["View code", "https://github.com/James-hg/Acoustictor"]]}>
             <p className="mono projectStack">React · Vite · TypeScript</p>
             <div className="projectChapters">
                 <section>

@@ -38,6 +38,10 @@ export default function PathfinderProject() {
 
 
 
+                    <div className="flex flex-wrap gap-4 mb-12">
+                        <a href="https://github.com/hoyongj/StormHacks2025" className="flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold">View code ↗</a>
+                        <a href="https://hoyongj.github.io/StormHacks2025/" className="flex items-center gap-2 px-6 py-3 border-2 border-primary rounded-lg font-semibold">Frontend mock demo ↗</a>
+                    </div>
                     {/* Project details */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
